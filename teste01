@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxograma — Receptores do SNA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul-escuro: #1a2a4a;
+    --azul-medio: #2d4a7a;
+    --azul-claro: #4a7ab5;
+    --lilas: #8b6aae;
+    --lilas-claro: #b89ad9;
+    --laranja: #e8813a;
+    --laranja-claro: #f5a560;
+    --vermelho: #c93545;
+    --vermelho-claro: #e45a68;
+    --bg: #f4f1ed;
+    --bg-card: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #5a5a6e;
+    --simpatico: #2563eb;
+    --parasimpatico: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 14mm 12mm 10mm;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--azul-escuro), var(--lilas), var(--laranja), var(--vermelho));
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--azul-escuro);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .header .subtitle {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-top: 3px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ROOT BOX */
+  .root-box {
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+    color: white;
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: 10px;
+    margin: 0 auto 6px;
+    max-width: 340px;
+    box-shadow: 0 3px 12px rgba(26,42,74,0.3);
+  }
+
+  .root-box .title {
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .root-box .desc {
+    font-size: 9px;
+    opacity: 0.85;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  /* CONNECTOR LINES */
+  .connector-center {
+    width: 2px;
+    height: 10px;
+    background: var(--azul-escuro);
+    margin: 0 auto;
+  }
+
+  .branch-split {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    margin: 0 auto;
+    max-width: 460px;
+  }
+
+  .branch-split::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 2px;
+    background: var(--azul-escuro);
+  }
+
+  .branch-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .branch-col .v-line {
+    width: 2px;
+    height: 10px;
+    background: var(--azul-escuro);
+  }
+
+  /* DIVISION BOXES */
+  .division-box {
+    text-align: center;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 11px;
+    color: white;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 200px;
+  }
+
+  .division-box.simpatico {
+    background: linear-gradient(135deg, var(--simpatico), var(--azul-claro));
+  }
+
+  .division-box.parasimpatico {
+    background: linear-gradient(135deg, var(--parasimpatico), var(--lilas));
+  }
+
+  .division-box .label {
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .division-box .neuro {
+    font-size: 8px;
+    opacity: 0.9;
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  /* RECEPTOR GRID */
+  .receptors-section {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  /* RECEPTOR CARD */
+  .receptor-card {
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    width: 108px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .receptor-card .card-header {
+    padding: 5px 6px;
+    text-align: center;
+    color: white;
+    position: relative;
+  }
+
+  .receptor-card .card-header .receptor-name {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .receptor-card .card-header .receptor-type {
+    font-size: 7px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+  }
+
+  /* Color themes per receptor */
+  .card-alpha1 .card-header { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+  .card-beta1 .card-header { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+  .card-beta2 .card-header { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+  .card-m2 .card-header { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+  .card-m3 .card-header { background: linear-gradient(135deg, #9333ea, #c084fc); }
+
+  .card-body {
+    padding: 5px 6px 6px;
+  }
+
+  .effect-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 3px;
+    margin-bottom: 4px;
+    padding: 3px 4px;
+    border-radius: 5px;
+    background: #f8f7f5;
+  }
+
+  .effect-icon {
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .effect-text {
+    font-size: 7.5px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .effect-text strong {
+    font-weight: 700;
+    display: block;
+    font-size: 8px;
+    color: var(--azul-escuro);
+  }
+
+  /* DRUG SECTIONS */
+  .drug-section {
+    margin-top: 4px;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    padding-top: 4px;
+  }
+
+  .drug-label {
+    font-size: 6.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .drug-label.agonista { color: #16a34a; }
+  .drug-label.antagonista { color: var(--vermelho); }
+
+  .drug-pill {
+    display: inline-block;
+    font-size: 6.8px;
+    padding: 1.5px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    margin: 1px 1px;
+    line-height: 1.3;
+  }
+
+  .drug-pill.agonista {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+  }
+
+  .drug-pill.antagonista {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .drugs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+
+  /* LEGEND FOOTER */
+  .legend {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7.5px;
+    color: var(--text-light);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CLINICAL NOTES */
+  .clinical-notes {
+    margin-top: 6px;
+    padding: 7px 10px;
+    background: linear-gradient(135deg, rgba(139,106,174,0.08), rgba(74,122,181,0.08));
+    border-radius: 8px;
+    border-left: 3px solid var(--lilas);
+  }
+
+  .clinical-notes .notes-title {
+    font-weight: 700;
+    font-size: 8.5px;
+    color: var(--lilas);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+
+  .clinical-notes .note-item {
+    font-size: 7.5px;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 2px;
+    padding-left: 8px;
+    position: relative;
+  }
+
+  .clinical-notes .note-item::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--laranja);
+    font-weight: 700;
+  }
+
+  /* WATERMARK */
+  .watermark {
+    text-align: center;
+    font-size: 6.5px;
+    color: #bbb;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* Connector arrows between division and receptors */
+  .arrow-down {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--azul-escuro);
+    margin: 2px auto 0;
+  }
+
+  .receptor-group-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: center;
+    margin: 4px 0 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Two-column layout for receptor groups */
+  .receptor-groups-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .receptor-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .receptor-group .group-header {
+    width: 100%;
+    text-align: center;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .group-simp .group-header {
+    background: linear-gradient(135deg, var(--simpatico), var(--azul-claro));
+  }
+
+  .group-para .group-header {
+    background: linear-gradient(135deg, var(--parasimpatico), var(--lilas));
+  }
+
+  .group-header .neuro-sub {
+    font-size: 7px;
+    font-weight: 400;
+    opacity: 0.9;
+    display: block;
+  }
+
+  .receptor-row {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  @media print {
+    body { margin: 0; }
+    .page { padding: 12mm 10mm 8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Receptores do SNA & Ações Farmacológicas</h1>
+    <div class="subtitle">Sistema Nervoso Autônomo — Fluxograma Clínico</div>
+  </div>
+
+  <!-- ROOT -->
+  <div class="root-box">
+    <div class="title">SISTEMA NERVOSO AUTÔNOMO (SNA)</div>
+    <div class="desc">Controla funções involuntárias do organismo: frequência cardíaca, respiração, digestão, pressão arterial</div>
+  </div>
+
+  <div class="connector-center"></div>
+
+  <!-- BRANCH SPLIT -->
+  <div class="branch-split">
+    <div class="branch-col">
+      <div class="v-line"></div>
+      <div class="division-box simpatico">
+        <div class="label">🔵 Divisão Simpática</div>
+        <div class="neuro">Neurotransmissor: Noradrenalina (NA)</div>
+        <div class="neuro" style="font-style:italic;">Resposta de "luta ou fuga"</div>
+      </div>
+    </div>
+    <div class="branch-col">
+      <div class="v-line"></div>
+      <div class="division-box parasimpatico">
+        <div class="label">🟣 Divisão Parassimpática</div>
+        <div class="neuro">Neurotransmissor: Acetilcolina (ACh)</div>
+        <div class="neuro" style="font-style:italic;">Resposta de "repouso e digestão"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEPTOR GROUPS -->
+  <div class="receptor-groups-wrapper">
+    <!-- SIMPÁTICO -->
+    <div class="receptor-group group-simp">
+      <div class="group-header">
+        Receptores Adrenérgicos
+        <span class="neuro-sub">Ativados pela noradrenalina e adrenalina</span>
+      </div>
+      <div class="receptor-row">
+        <!-- α1 -->
+        <div class="receptor-card card-alpha1">
+          <div class="card-header">
+            <div class="receptor-name">α₁</div>
+            <div class="receptor-type">Alfa-1 Adrenérgico</div>
+          </div>
+          <div class="card-body">
+            <div class="effect-row">
+              <span class="effect-icon">🔴</span>
+              <div class="effect-text">
+                <strong>Vasoconstrição</strong>
+                (estreitamento dos vasos sanguíneos → ↑ pressão arterial)
+              </div>
+            </div>
+            <div class="effect-row">
+              <span class="effect-icon">👁️</span>
+              <div class="effect-text">
+                <strong>Midríase</strong>
+                (dilatação da pupila)
+              </div>
+            </div>
+            <div class="drug-section">
+              <div class="drug-label agonista">✅ Agonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill agonista">Fenilefrina</span>
+                <span class="drug-pill agonista">Noradrenalina</span>
+              </div>
+              <div class="drug-label antagonista" style="margin-top:3px;">🚫 Antagonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill antagonista">Prazosina</span>
+                <span class="drug-pill antagonista">Doxazosina</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- β1 -->
+        <div class="receptor-card card-beta1">
+          <div class="card-header">
+            <div class="receptor-name">β₁</div>
+            <div class="receptor-type">Beta-1 Adrenérgico</div>
+          </div>
+          <div class="card-body">
+            <div class="effect-row">
+              <span class="effect-icon">💓</span>
+              <div class="effect-text">
+                <strong>Taquicardia</strong>
+                (aumento da frequência cardíaca → coração bate mais rápido)
+              </div>
+            </div>
+            <div class="effect-row">
+              <span class="effect-icon">💪</span>
+              <div class="effect-text">
+                <strong>↑ Contratilidade</strong>
+                (coração contrai com mais força)
+              </div>
+            </div>
+            <div class="drug-section">
+              <div class="drug-label agonista">✅ Agonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill agonista">Dobutamina</span>
+                <span class="drug-pill agonista">Isoproterenol</span>
+              </div>
+              <div class="drug-label antagonista" style="margin-top:3px;">🚫 Antagonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill antagonista">Atenolol</span>
+                <span class="drug-pill antagonista">Metoprolol</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- β2 -->
+        <div class="receptor-card card-beta2">
+          <div class="card-header">
+            <div class="receptor-name">β₂</div>
+            <div class="receptor-type">Beta-2 Adrenérgico</div>
+          </div>
+          <div class="card-body">
+            <div class="effect-row">
+              <span class="effect-icon">🫁</span>
+              <div class="effect-text">
+                <strong>Broncodilatação</strong>
+                (relaxamento dos brônquios → facilita respiração)
+              </div>
+            </div>
+            <div class="effect-row">
+              <span class="effect-icon">🩸</span>
+              <div class="effect-text">
+                <strong>Vasodilatação</strong>
+                (relaxamento dos vasos no músculo esquelético)
+              </div>
+            </div>
+            <div class="drug-section">
+              <div class="drug-label agonista">✅ Agonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill agonista">Salbutamol</span>
+                <span class="drug-pill agonista">Terbutalina</span>
+              </div>
+              <div class="drug-label antagonista" style="margin-top:3px;">🚫 Antagonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill antagonista">Propranolol*</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARASSIMPÁTICO -->
+    <div class="receptor-group group-para">
+      <div class="group-header">
+        Receptores Muscarínicos
+        <span class="neuro-sub">Ativados pela acetilcolina (ACh)</span>
+      </div>
+      <div class="receptor-row">
+        <!-- M2 -->
+        <div class="receptor-card card-m2">
+          <div class="card-header">
+            <div class="receptor-name">M₂</div>
+            <div class="receptor-type">Muscarínico tipo 2</div>
+          </div>
+          <div class="card-body">
+            <div class="effect-row">
+              <span class="effect-icon">💙</span>
+              <div class="effect-text">
+                <strong>Bradicardia</strong>
+                (diminuição da frequência cardíaca → coração bate mais devagar)
+              </div>
+            </div>
+            <div class="effect-row">
+              <span class="effect-icon">⬇️</span>
+              <div class="effect-text">
+                <strong>↓ Condução AV</strong>
+                (reduz velocidade do impulso elétrico no coração)
+              </div>
+            </div>
+            <div class="drug-section">
+              <div class="drug-label agonista">✅ Agonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill agonista">Betanecol</span>
+                <span class="drug-pill agonista">Pilocarpina</span>
+              </div>
+              <div class="drug-label antagonista" style="margin-top:3px;">🚫 Antagonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill antagonista">Atropina</span>
+                <span class="drug-pill antagonista">Ipratrópio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M3 -->
+        <div class="receptor-card card-m3">
+          <div class="card-header">
+            <div class="receptor-name">M₃</div>
+            <div class="receptor-type">Muscarínico tipo 3</div>
+          </div>
+          <div class="card-body">
+            <div class="effect-row">
+              <span class="effect-icon">🫁</span>
+              <div class="effect-text">
+                <strong>Broncoconstrição</strong>
+                (contração dos brônquios → dificulta respiração)
+              </div>
+            </div>
+            <div class="effect-row">
+              <span class="effect-icon">👁️</span>
+              <div class="effect-text">
+                <strong>Miose</strong>
+                (contração da pupila)
+              </div>
+            </div>
+            <div class="effect-row">
+              <span class="effect-icon">💧</span>
+              <div class="effect-text">
+                <strong>↑ Secreções</strong>
+                (estimula glând. salivares, lacrimais e gástricas)
+              </div>
+            </div>
+            <div class="drug-section">
+              <div class="drug-label agonista">✅ Agonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill agonista">Pilocarpina</span>
+                <span class="drug-pill agonista">Metacolina</span>
+              </div>
+              <div class="drug-label antagonista" style="margin-top:3px;">🚫 Antagonistas</div>
+              <div class="drugs-container">
+                <span class="drug-pill antagonista">Atropina</span>
+                <span class="drug-pill antagonista">Tiotrópio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLINICAL NOTES -->
+  <div class="clinical-notes">
+    <div class="notes-title">⚕️ Pérolas Clínicas</div>
+    <div class="note-item"><strong>Propranolol*</strong> = β-bloqueador não seletivo (bloqueia β₁ e β₂) — contraindicado na asma pois causa broncoespasmo via bloqueio β₂</div>
+    <div class="note-item"><strong>Atropina</strong> = antagonista muscarínico não seletivo — usada em bradicardia sintomática (bloqueia M₂ → ↑ FC)</div>
+    <div class="note-item"><strong>Salbutamol</strong> (Aerolin®) = agonista β₂ seletivo — "bombinha" de resgate na crise asmática</div>
+    <div class="note-item"><strong>Fenilefrina</strong> = agonista α₁ — usada como descongestionante nasal e em hipotensão</div>
+    <div class="note-item"><strong>Simpático vs Parassimpático:</strong> são opostos — um acelera (simpático), outro freia (parassimpático). O equilíbrio entre eles mantém a homeostase.</div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background: linear-gradient(135deg, var(--simpatico), var(--azul-claro));"></div>
+      Simpático (Adrenérgico)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background: linear-gradient(135deg, var(--parasimpatico), var(--lilas));"></div>
+      Parassimpático (Colinérgico)
+    </div>
+    <div class="legend-item">
+      <span class="drug-pill agonista" style="font-size:7px; margin:0;">Agonista</span>
+      = Ativa o receptor
+    </div>
+    <div class="legend-item">
+      <span class="drug-pill antagonista" style="font-size:7px; margin:0;">Antagonista</span>
+      = Bloqueia o receptor
+    </div>
+  </div>
+
+  <div class="watermark">MATERIAL DE ESTUDO — FARMACOLOGIA DO SNA</div>
+</div>
+</body>
+</html>
